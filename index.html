@@ -1,661 +1,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaik Shahid Hussain · Software Engineer</title>
+  <meta name="description" content="Shaik Shahid Hussain, software engineer in Bengaluru. Builds data-heavy products end to end: What If XI, a live cricket stats site and match simulator (whatifxi.com), and QueryMind, a text-to-SQL engine at 81.1% on Spider.">
+  <meta property="og:title" content="Shaik Shahid Hussain · Software Engineer">
+  <meta property="og:description" content="Data-heavy products, built end to end and measured. What If XI (whatifxi.com) and QueryMind.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-4aq6.vercel.app/">
+  <meta property="og:image" content="https://portfolio-4aq6.vercel.app/assets/images/whatifxi/match.jpg">
+  <meta name="theme-color" content="#f7f6f2">
+  <script>
+    // Apply the saved or system theme before the page paints, so it never flashes.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 
-    <title>Shaik Shahid Hussain | AI/ML & Full-Stack Engineer</title>
-    <meta name="description" content="Portfolio of Shaik Shahid Hussain, B.Tech CSE (LPU, 2026) and engineering intern. Builds text-to-SQL, NLP and full-stack systems with Python, React and .NET. QueryMind reaches 81.1% execution accuracy on the Spider 1.0 dev set.">
-    <meta name="keywords" content="Shaik Shahid Hussain, AI Engineer, Machine Learning, Data Science, NLP, Text-to-SQL, LLM, Python, React, ASP.NET Core, FastAPI, PostgreSQL, Portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
-    <meta property="og:title" content="Shaik Shahid Hussain | AI/ML & Full-Stack Engineer">
-    <meta property="og:description" content="Projects, experience and contact details. QueryMind: natural language to safe, read-only SQL, 81.1% execution accuracy on Spider 1.0 dev.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://portfolio-4aq6.vercel.app/">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
-
-    <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
-<body class="dark-theme">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <canvas id="particle-canvas"></canvas>
+  <header class="top">
+    <div class="wrap top-row">
+      <a href="#" class="mark">Shaik Shahid Hussain</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/docs/resume.pdf" class="nav-cv" download="Shaik_Shahid_Hussain_Resume.pdf">Resume</a>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    <div id="cursor-glow"></div>
+  <main id="main">
 
-    <nav class="navbar glass-panel">
-        <div class="nav-container">
-            <a href="#home" class="logo-text">
-                <span class="gradient-text">Shahid</span><span class="logo-sub">.ai</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#certifications" class="nav-link">Credentials</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+    <!-- Intro -->
+    <section class="wrap intro">
+      <div class="intro-text">
+        <p class="eyebrow">Software engineer, Bengaluru</p>
+        <h1>I build data-heavy products end to end, and I check that they work.</h1>
+        <p class="lede">
+          I'm a 2026 computer science graduate and an engineering intern at eTrilliumtech.
+          My latest project, <a href="https://whatifxi.com" target="_blank" rel="noopener">What If XI</a>,
+          turns ten million cricket deliveries into a stats site and a match simulator that plays out
+          drafts, live auctions and full seasons.
+        </p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#work">See my work</a>
+          <a class="btn" href="assets/docs/resume.pdf" download="Shaik_Shahid_Hussain_Resume.pdf">Download resume</a>
+        </div>
+      </div>
+
+      <aside class="profile" aria-label="At a glance">
+        <img class="profile-photo" src="assets/images/portrait.jpg" alt="Portrait of Shaik Shahid Hussain" width="480" height="552">
+        <dl class="glance">
+          <div><dt>Now</dt><dd>Engineering intern, eTrilliumtech</dd></div>
+          <div><dt>Looking for</dt><dd>Full-time full-stack, backend or data roles</dd></div>
+          <div><dt>Where</dt><dd>Bengaluru, Hyderabad, Chennai or Mumbai</dd></div>
+          <div><dt>Education</dt><dd>B.Tech CSE, LPU, 2026</dd></div>
+        </dl>
+        <p class="profile-links">
+          <a href="mailto:shahussain891@gmail.com">Email</a>
+          <a href="https://github.com/sha728" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/shahid-s/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </aside>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="work">
+      <div class="wrap">
+        <h2 class="section-title"><span class="num">01</span>Selected work</h2>
+      </div>
+
+      <!-- What If XI -->
+      <article id="whatifxi" class="case">
+        <div class="wrap">
+          <div class="case-head">
+            <div>
+              <p class="kicker">Live product · Full-stack · Simulation</p>
+              <h3>What If XI</h3>
+              <p class="case-lede">
+                A cricket stats site and game. Look up any player since 2001, then draft an all-time XI,
+                run an IPL auction with friends, or take a real squad through a season, with every match
+                simulated ball by ball from real records.
+              </p>
+            </div>
+            <div class="case-links">
+              <a class="btn btn-solid" href="https://whatifxi.com" target="_blank" rel="noopener">Open whatifxi.com ↗</a>
+              <a class="btn" href="https://github.com/sha728/whatifxi" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+
+          <div class="visual-pair">
+            <figure class="shot">
+              <img src="assets/images/whatifxi/match.jpg" alt="A simulated IPL match: result, player of the match and a ball-by-ball scoreboard with a win-probability bar" width="1920" height="1200" loading="eager">
+              <figcaption>Ball-by-ball replay of a simulated match.</figcaption>
+            </figure>
+            <figure class="shot phone">
+              <img src="assets/images/whatifxi/phone-draft.jpg" alt="The XI draft on a phone" width="780" height="1688" loading="eager">
+              <figcaption>The XI draft on a phone.</figcaption>
+            </figure>
+          </div>
+
+          <dl class="figures">
+            <div><dt>Deliveries processed</dt><dd>10M+</dd><p>Every match on Cricsheet since 2001, rebuilt by CI every week.</p></div>
+            <div><dt>Off real first-innings totals</dt><dd>1.7%</dd><p>On 72 IPL matches the model never saw.</p></div>
+            <div><dt>API tests</dt><dd>163</dd><p>Plus Playwright browser tests against the full data.</p></div>
+          </dl>
+
+          <div class="case-body">
+            <div>
+              <h4 class="sub">What I built</h4>
+              <ul class="ticks">
+                <li><strong>Data pipeline:</strong> Cricsheet to one row per delivery in Parquet, aggregated in DuckDB and loaded into Postgres, with a spot-check that recounts players from the raw files.</li>
+                <li><strong>Match simulator:</strong> each ball decided from batter and bowler ratings (log5), adjusted for phase, chase and conditions, with ratings corrected for league strength.</li>
+                <li><strong>Real-time games:</strong> multiplayer IPL auction rooms over WebSockets with real purse and squad rules and bots for empty seats, then a full season with playoffs.</li>
+                <li><strong>Web app:</strong> server-rendered Next.js player pages and match replays, usable down to 320-pixel phones.</li>
+              </ul>
+            </div>
+            <div class="note">
+              <h4 class="sub">The hard part</h4>
+              <p>Scores, boundaries and wickets land within 2% of reality, but the simulator calls IPL winners only about half the time across 1,041 replayed matches. That matches the data: season win rates spread like coin flips. I documented it instead of tuning the number up, and the same check caught a leak in my own validation, which I fixed.</p>
+              <a class="more" href="https://github.com/sha728/whatifxi/blob/main/docs/simulator.md" target="_blank" rel="noopener">Simulator write-up ↗</a>
+            </div>
+          </div>
+          <p class="stack"><span>Stack</span> Python · FastAPI · PostgreSQL · DuckDB · Next.js · React · TypeScript · Playwright · GitHub Actions</p>
+        </div>
+      </article>
+
+      <!-- QueryMind -->
+      <article id="querymind" class="case">
+        <div class="wrap">
+          <div class="case-head">
+            <div>
+              <p class="kicker">AI engineering · Text to SQL</p>
+              <h3>QueryMind</h3>
+              <p class="case-lede">
+                Ask a database a question in plain English and get back a safe, read-only SQL query, its result
+                and a chart. The engine is benchmarked on a public dataset, not just demoed.
+              </p>
+            </div>
+            <div class="case-links">
+              <a class="btn" href="https://github.com/sha728/querymind" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+
+          <ol class="flow" aria-label="How a question is answered">
+            <li>Question</li><li>LLM writes SQL</li><li>AST safety check</li><li>Read-only run</li><li>Rows and chart</li>
+          </ol>
+
+          <dl class="figures">
+            <div><dt>Execution accuracy</dt><dd>81.1%</dd><p>839 of 1,034 on the full Spider 1.0 dev set, zero-shot, official scorer.</p></div>
+            <div><dt>Unsafe statements blocked</dt><dd>152/152</dd><p>Before anything touches the database.</p></div>
+            <div><dt>Services, one command</dt><dd>5</dd><p>Started together with Docker Compose, CI on every PR.</p></div>
+          </dl>
+
+          <div class="case-body">
+            <div>
+              <h4 class="sub">What I built</h4>
+              <ul class="ticks">
+                <li><strong>Engine and harness:</strong> a Python text-to-SQL engine with a reproducible evaluation harness that scores it with the official Spider matcher, broken down by difficulty (90.7% easy to 60.2% extra hard).</li>
+                <li><strong>Safety layer:</strong> a sqlglot AST validator that allows exactly one SELECT, plus a read-only role and transaction with a timeout and row cap, so safety doesn't depend on the prompt.</li>
+                <li><strong>The product:</strong> React UI and ASP.NET Core API in front of the engine, with results drawn as a chart.</li>
+              </ul>
+            </div>
+            <div class="note">
+              <h4 class="sub">The hard part</h4>
+              <p>Keeping the claims honest. Schema linking, few-shot examples and self-correction are built and switchable, but I haven't measured their effect yet, so the 81.1% is quoted for the plain zero-shot setup only and the README says exactly that.</p>
+            </div>
+          </div>
+          <p class="stack"><span>Stack</span> Python · sqlglot · gpt-oss-120b · ASP.NET Core · React · TypeScript · PostgreSQL · Docker</p>
+        </div>
+      </article>
+
+      <!-- PackVote -->
+      <article id="packvote" class="case">
+        <div class="wrap">
+          <div class="case-head">
+            <div>
+              <p class="kicker">Recommender · Full-stack · Research paper</p>
+              <h3>PackVote</h3>
+              <p class="case-lede">
+                Group trips stall because everyone wants something different. PackVote collects each
+                traveller's preferences privately and recommends Indian destinations the whole group can
+                live with, not just the average of the group.
+              </p>
+            </div>
+            <div class="case-links">
+              <a class="btn" href="https://github.com/sha728/PackVoted" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+          </div>
+
+          <div class="formula" role="img" aria-label="Final score equals 0.7 times the group score plus 0.3 times the least satisfied member's score, with a penalty if anyone scores below 30 percent">
+            <p class="formula-line">score = 0.7 × group&nbsp;average + 0.3 × least&nbsp;satisfied&nbsp;member</p>
+            <p class="formula-note">penalised when anyone is below 30% · disagreement flagged · top five mixed across beach, mountains, heritage and wildlife</p>
+          </div>
+
+          <div class="case-body">
+            <div>
+              <h4 class="sub">What I built</h4>
+              <ul class="ticks">
+                <li><strong>Scoring engine:</strong> hard constraints (budget ceiling, places to avoid, trip length) filter 95 destinations, then budget, climate, activity and cosine-similarity vibe scores are weighted by what each person said matters.</li>
+                <li><strong>Fair ranking:</strong> a least-misery term so one unhappy traveller can't be outvoted into a trip they hate.</li>
+                <li><strong>The app:</strong> FastAPI and PostgreSQL with JWT auth, private tokenised preference forms, and a React front end. Gemini writes the day-by-day itinerary from an Open-Meteo forecast.</li>
+              </ul>
+            </div>
+            <div class="note">
+              <h4 class="sub">Outcome</h4>
+              <p>Co-authored an IEEE-format paper describing the system and its fairness-aware ranking.</p>
+            </div>
+          </div>
+          <p class="stack"><span>Stack</span> Python · FastAPI · PostgreSQL · React · Tailwind · Gemini API · Docker</p>
+        </div>
+      </article>
+
+      <!-- Smaller projects -->
+      <div class="wrap">
+        <h4 class="sub">Also</h4>
+        <ul class="also">
+          <li><a href="https://github.com/sha728/Career-Ai-Agent" target="_blank" rel="noopener">Career AI Agent ↗</a><span>Turns a PDF résumé and a GitHub profile into a ranked learning roadmap with spaCy and Sentence-Transformers.</span></li>
+          <li><a href="https://github.com/sha728/Book-Recommendation-System" target="_blank" rel="noopener">Mood-Based Book Recommender ↗</a><span>Labels 6,810 books with a DistilRoBERTa emotion classifier and recommends by mood.</span></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- Experience -->
+    <section id="experience" class="wrap block">
+      <h2 class="section-title"><span class="num">02</span>Experience</h2>
+      <div class="job">
+        <div class="job-meta">
+          <p class="job-when">Jul 2026 – present</p>
+          <p class="job-where">Bengaluru</p>
+        </div>
+        <div>
+          <h3 class="job-title">Engineering Intern, eTrilliumtech Technologies</h3>
+          <ul class="ticks">
+            <li>Built <strong>Apex Gym Management</strong> in about two weeks: an ASP.NET Core Web API (.NET 10) with EF Core on PostgreSQL, JWT role-based auth for admins and members, and a React 19 frontend, all started with Docker Compose. <a href="https://github.com/sha728/gym-management-system" target="_blank" rel="noopener">Code ↗</a></li>
+            <li>Wrote <strong>55 xUnit tests</strong> covering authentication, authorization and booking rules: time conflicts, duplicate bookings and ownership.</li>
+            <li>Developing features for an unreleased legal practice-management product, using spec-driven development.</li>
+          </ul>
+          <p class="tags">C# · ASP.NET Core · EF Core · PostgreSQL · React · xUnit · Docker</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="wrap block">
+      <h2 class="section-title"><span class="num">03</span>About</h2>
+      <div class="about">
+        <div>
+          <p class="about-lede">I like problems where the data is messy and the answer has to be checked against reality.</p>
+          <p>I'm comfortable owning a feature from the database schema to the last pixel on a phone, and I write down what I measured and what I didn't. Most of my work is in Python and TypeScript, with C# and .NET from my internship.</p>
+          <dl class="facts">
+            <div><dt>Education</dt><dd>B.Tech, Computer Science and Engineering, Lovely Professional University, 2022–2026. Minor in DevOps Engineering. CGPA 7.56.</dd></div>
+            <div><dt>Awards</dt><dd>Runner-up, Group Discussion Competition, LPU (2025). Runner-up, Critical Thinking Challenge, LPU (2023).</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div><h4>Languages</h4><p>Python, TypeScript, JavaScript, SQL, C#, HTML and CSS</p></div>
+        <div><h4>Backend and data</h4><p>FastAPI, ASP.NET Core, EF Core, PostgreSQL, DuckDB, MongoDB, pandas, NumPy</p></div>
+        <div><h4>Frontend</h4><p>Next.js, React, Tailwind CSS, Vite, Streamlit</p></div>
+        <div><h4>AI and NLP</h4><p>LLM APIs and evaluation, HuggingFace Transformers, Sentence-Transformers, spaCy, scikit-learn</p></div>
+        <div><h4>Testing and delivery</h4><p>pytest, xUnit, Playwright, Docker, GitHub Actions, Render, Vercel</p></div>
+      </div>
+
+      <h4 class="sub sub-gap">Certifications</h4>
+      <ul class="certs">
+        <li><span>Data Science Methodology</span><span>IBM · 2026</span><a href="assets/images/ibm_ds_methodology.png" target="_blank" rel="noopener">View</a></li>
+        <li><span>Big Data 101</span><span>IBM · 2026</span><a href="assets/images/ibm_big_data.png" target="_blank" rel="noopener">View</a></li>
+        <li><span>Data Analytics Job Simulation</span><span>Deloitte · 2026</span><a href="assets/images/deloitte_data_analytics.png" target="_blank" rel="noopener">View</a></li>
+        <li><span>Machine Learning and Its Applications</span><span>iHUB DivyaSampark, IIT Roorkee · 2024</span><a href="assets/images/ihub_ml_applications.png" target="_blank" rel="noopener">View</a></li>
+        <li><span>NLP with Python for Machine Learning</span><span>LinkedIn Learning · 2023</span><a href="assets/images/linkedin_nlp_ml.png" target="_blank" rel="noopener">View</a></li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2 class="section-title"><span class="num">04</span>Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <p class="contact-lede">Hiring for a software role? Email is the fastest way to reach me.</p>
+            <ul class="links">
+              <li><span>Email</span><a href="mailto:shahussain891@gmail.com">shahussain891@gmail.com</a></li>
+              <li><span>Phone</span><a href="tel:+919701105237">+91 97011 05237</a></li>
+              <li><span>GitHub</span><a href="https://github.com/sha728" target="_blank" rel="noopener">github.com/sha728</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/shahid-s/" target="_blank" rel="noopener">linkedin.com/in/shahid-s</a></li>
+              <li><span>Resume</span><a href="assets/docs/resume.pdf" download="Shaik_Shahid_Hussain_Resume.pdf">Download PDF</a></li>
             </ul>
-            <button class="menu-toggle" aria-label="Toggle Menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+          </div>
+          <form id="contact-form" class="form" novalidate>
+            <label>Name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+            <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+            <label>Message<textarea id="f-message" name="message" rows="5" required></textarea></label>
+            <button type="submit" class="btn btn-solid">Send message</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-    </nav>
+      </div>
+    </section>
+  </main>
 
-    <main>
+  <footer class="wrap foot">
+    <p>© <span id="year">2026</span> Shaik Shahid Hussain</p>
+    <p><a href="https://github.com/sha728">github.com/sha728</a></p>
+  </footer>
 
-        <section id="home" class="hero-section">
-            <div class="hero-content">
-                <div class="hero-badge glass-panel" data-reveal="fade-down">
-                    <span class="pulse-dot"></span> Open to full-time AI/ML, Data Science &amp; full-stack roles
-                </div>
-                <h1 data-reveal="fade-up">
-                    Hi, I'm <span class="gradient-text">Shaik Shahid Hussain</span>
-                </h1>
-                <h2 data-reveal="fade-up" data-delay="100">
-                    I am a <span id="typewriter" class="accent-text"></span><span class="cursor">|</span>
-                </h2>
-                <p class="hero-subtitle" data-reveal="fade-up" data-delay="200">
-                    I build data and AI systems end to end: the model or LLM pipeline, the API around it, and the interface people use. My strongest project, QueryMind, turns plain-English questions into safe, read-only SQL and scores 81.1% execution accuracy on the Spider 1.0 dev set.
-                </p>
-                <div class="hero-ctas" data-reveal="fade-up" data-delay="300">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-scroll" data-reveal="fade-in" data-delay="500">
-                <a href="#about" class="scroll-indicator">
-                    <span>Scroll Down</span>
-                    <i class="fa-solid fa-chevron-down bounce"></i>
-                </a>
-            </div>
-        </section>
-
-        <section id="about" class="section about-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Overview</span>
-                <h2>About Me</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <div class="about-grid">
-                <div class="about-visual" data-reveal="fade-right">
-                    <div class="profile-frame">
-                        <img src="assets/images/shahid1.jpeg" alt="Shaik Shahid Hussain" class="profile-img">
-                        <div class="frame-border"></div>
-                    </div>
-                </div>
-
-                <div class="about-details" data-reveal="fade-left">
-                    <h3 class="about-headline">Building AI systems you can measure and trust</h3>
-                    <p class="about-text">
-                        I completed my B.Tech in Computer Science &amp; Engineering at <strong>Lovely Professional University</strong> (2022–2026) with a minor in DevOps Engineering. I'm now an engineering intern at <strong>eTrilliumtech Technologies</strong> in Bengaluru, working with .NET, PostgreSQL and React.
-                    </p>
-                    <p class="about-text">
-                        I'm most interested in NLP and LLM applications, and I care about measuring them properly. QueryMind's accuracy comes from a reproducible run on a public benchmark with the official scorer, and its README states plainly which techniques I implemented but have not measured yet.
-                    </p>
-
-                    <div class="stats-dashboard">
-                        <div class="stat-card glass-panel">
-                            <span class="stat-value gradient-text">7.56</span>
-                            <span class="stat-label">LPU CGPA</span>
-                        </div>
-                        <div class="stat-card glass-panel">
-                            <span class="stat-value gradient-text">81.1%</span>
-                            <span class="stat-label">Spider dev EX</span>
-                        </div>
-                        <div class="stat-card glass-panel">
-                            <span class="stat-value gradient-text">600+</span>
-                            <span class="stat-label">LeetCode Solved</span>
-                        </div>
-                    </div>
-
-                    <div class="about-actions">
-                        <a href="assets/docs/resume.pdf" class="btn btn-primary" download="Shaik_Shahid_Hussain_Resume.pdf">
-                            <i class="fa-solid fa-download"></i> Download Resume PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="section experience-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Work</span>
-                <h2>Experience</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <div class="exp-card glass-panel" data-reveal="fade-up">
-                <div class="exp-header">
-                    <div>
-                        <h3>Engineering Intern</h3>
-                        <span class="exp-company">eTrilliumtech Technologies · Bengaluru</span>
-                    </div>
-                    <span class="exp-date">2026 – Present</span>
-                </div>
-                <p class="exp-intro">Trained in .NET, MongoDB, PostgreSQL, JavaScript and React, then applied them on the projects below.</p>
-
-                <div class="exp-projects">
-                    <div class="exp-project">
-                        <div class="exp-project-head">
-                            <h4>Apex Gym Management System</h4>
-                            <a href="https://github.com/sha728/gym-management-system" target="_blank" rel="noopener" class="exp-link"><i class="fa-brands fa-github"></i> Code</a>
-                        </div>
-                        <ul class="project-bullets">
-                            <li>Built a full-stack gym app in about two weeks: members browse programs and trainers, book sessions and request memberships; admins manage programs, trainer availability and membership approvals.</li>
-                            <li>ASP.NET Core Web API (.NET 10) with EF Core on PostgreSQL, and JWT authentication with Admin and Member roles.</li>
-                            <li>55 xUnit tests covering authentication, authorization, bookings (time conflicts, duplicate bookings, ownership), sessions and trainers.</li>
-                            <li>React 19 + Vite frontend; the API, database and frontend start together with Docker Compose.</li>
-                        </ul>
-                        <p class="tech-stack-labels"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>JWT</span><span>React</span><span>xUnit</span><span>Docker</span></p>
-                    </div>
-
-                    <div class="exp-project">
-                        <div class="exp-project-head">
-                            <h4>Lawsome <span class="exp-team">(team project)</span></h4>
-                        </div>
-                        <ul class="project-bullets">
-                            <li>Practice-management platform for law firms covering sites, lawyers, clients, cases and hearings, with a live eCourts integration, built with spec-driven development.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section projects-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Selected Work</span>
-                <h2>Projects</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <p class="section-intro" data-reveal="fade-up">
-                Every project links to its source. Descriptions match what the code does.
-            </p>
-
-            <article class="project-card featured glass-panel" data-reveal="fade-up">
-                <div class="project-main">
-                    <span class="project-kicker">Featured · Text-to-SQL</span>
-                    <h3>QueryMind</h3>
-                    <p class="project-summary-text">
-                        Ask a relational database a question in plain English and get back a safe, read-only SQL query, its result and a chart. The text-to-SQL engine is benchmarked, not just demoed.
-                    </p>
-                    <ul class="project-bullets">
-                        <li>81.1% execution accuracy (839 / 1,034) on the full Spider 1.0 dev set, zero-shot with gpt-oss-120b, scored with the official Spider matcher through a reproducible harness. By difficulty: easy 90.7%, medium 84.1%, hard 79.9%, extra 60.2%.</li>
-                        <li>Safety does not depend on the prompt. A sqlglot AST validator accepts only a single SELECT and blocks 152 of 152 unsafe test statements before any database contact. Queries run under a read-only role in a read-only transaction, with a timeout and a row cap.</li>
-                        <li>Five services (React UI, ASP.NET Core API, Python engine, two PostgreSQL databases) start with one <code>docker compose up</code>. GitHub Actions CI runs on every pull request.</li>
-                        <li>Schema linking, few-shot examples and self-correction are implemented and switchable in the harness. Their effect on accuracy has not been measured yet.</li>
-                    </ul>
-                    <p class="tech-stack-labels"><span>Python</span><span>sqlglot</span><span>LLMs</span><span>ASP.NET Core</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span></p>
-                    <div class="project-links">
-                        <a href="https://github.com/sha728/querymind" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fa-brands fa-github"></i> View Code</a>
-                    </div>
-                </div>
-
-                <div class="project-side">
-                    <div class="metric-tiles">
-                        <div class="metric-tile">
-                            <span class="metric-value gradient-text">81.1%</span>
-                            <span class="metric-label">Execution accuracy<br>Spider 1.0 dev, zero-shot</span>
-                        </div>
-                        <div class="metric-tile">
-                            <span class="metric-value gradient-text">152/152</span>
-                            <span class="metric-label">Unsafe statements<br>blocked</span>
-                        </div>
-                        <div class="metric-tile">
-                            <span class="metric-value gradient-text">5</span>
-                            <span class="metric-label">Services,<br>one compose up</span>
-                        </div>
-                    </div>
-
-                    <div class="pipeline" aria-label="QueryMind pipeline">
-                        <div class="pipeline-step"><i class="fa-regular fa-comment"></i><span>Question</span></div>
-                        <div class="pipeline-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
-                        <div class="pipeline-step"><i class="fa-solid fa-microchip"></i><span>LLM writes SQL</span></div>
-                        <div class="pipeline-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
-                        <div class="pipeline-step guard"><i class="fa-solid fa-shield-halved"></i><span>AST safety check</span></div>
-                        <div class="pipeline-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
-                        <div class="pipeline-step"><i class="fa-solid fa-database"></i><span>Read-only run</span></div>
-                        <div class="pipeline-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
-                        <div class="pipeline-step"><i class="fa-solid fa-chart-column"></i><span>Rows + chart</span></div>
-                    </div>
-                </div>
-            </article>
-
-            <div class="projects-grid" data-reveal="fade-up">
-                <article class="project-card glass-panel">
-                    <span class="project-kicker">Recommender · Full-stack</span>
-                    <h3>PackVote</h3>
-                    <p class="project-summary-text">
-                        Group travel planner. Each traveller submits preferences, and the system recommends Indian destinations the whole group can live with.
-                    </p>
-                    <ul class="project-bullets">
-                        <li>Filters 95 destinations on hard constraints (budget, places to avoid, trip length) and scores vibe match with cosine similarity.</li>
-                        <li>Fairness-aware ranking: 70% group average plus 30% least-satisfied member, with a penalty when anyone falls below 30%.</li>
-                        <li>Google Gemini writes the day-by-day itinerary for the chosen destination, using Open-Meteo weather.</li>
-                        <li>Co-authored an IEEE-format paper on the system.</li>
-                    </ul>
-                    <p class="tech-stack-labels"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>React</span><span>Gemini API</span><span>Docker</span></p>
-                    <div class="project-links">
-                        <a href="https://github.com/sha728/PackVoted" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> View Code</a>
-                    </div>
-                </article>
-
-                <article class="project-card glass-panel">
-                    <span class="project-kicker">NLP · Career tooling</span>
-                    <h3>Career AI Agent</h3>
-                    <p class="project-summary-text">
-                        Reads a PDF résumé and the candidate's public GitHub, then builds a prioritised learning roadmap.
-                    </p>
-                    <ul class="project-bullets">
-                        <li>spaCy extracts candidate skill phrases; Sentence-Transformers (all-MiniLM-L6-v2) maps them onto a skill ontology by cosine similarity.</li>
-                        <li>GitHub REST API language and activity stats raise skill confidence.</li>
-                        <li>A rule-based recommender infers a target role and orders skill gaps by confidence, role weight and activity. Streamlit UI.</li>
-                    </ul>
-                    <p class="tech-stack-labels"><span>Python</span><span>spaCy</span><span>Sentence-Transformers</span><span>GitHub API</span><span>Streamlit</span></p>
-                    <div class="project-links">
-                        <a href="https://github.com/sha728/Career-Ai-Agent" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> View Code</a>
-                    </div>
-                </article>
-
-                <article class="project-card glass-panel">
-                    <span class="project-kicker">NLP · Recommender</span>
-                    <h3>Mood-Based Book Recommender</h3>
-                    <p class="project-summary-text">
-                        Pick a mood, get the best-rated books that match it.
-                    </p>
-                    <ul class="project-bullets">
-                        <li>Labels 6,810 book descriptions with a pretrained DistilRoBERTa emotion classifier (j-hartmann/emotion-english-distilroberta-base).</li>
-                        <li>Returns the highest-rated books whose predicted emotion matches the chosen mood.</li>
-                        <li>Streamlit UI, packaged with a Dockerfile.</li>
-                    </ul>
-                    <p class="tech-stack-labels"><span>Python</span><span>HuggingFace Transformers</span><span>pandas</span><span>Streamlit</span><span>Docker</span></p>
-                    <div class="project-links">
-                        <a href="https://github.com/sha728/Book-Recommendation-System" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> View Code</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="skills" class="section skills-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Expertise</span>
-                <h2>Technical Toolkit</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <p class="section-intro" data-reveal="fade-up">
-                Hover or tap a skill to see where I've used it.
-            </p>
-
-            <div class="skills-grid" data-reveal="fade-up">
-
-                <div class="skill-category-card glass-panel">
-                    <div class="category-header">
-                        <i class="fa-solid fa-robot category-icon"></i>
-                        <h3>LLMs &amp; NLP</h3>
-                    </div>
-                    <div class="skill-list">
-                        <div class="skill-tag" data-desc="Text-to-SQL with gpt-oss-120b (QueryMind) and itinerary generation with Google Gemini (PackVote).">LLM APIs</div>
-                        <div class="skill-tag" data-desc="Benchmarked QueryMind on Spider 1.0 with the official execution-match scorer and a reproducible harness.">LLM Evaluation</div>
-                        <div class="skill-tag" data-desc="Pretrained DistilRoBERTa emotion classifier through the Transformers pipeline API (Book Recommender).">HuggingFace Transformers</div>
-                        <div class="skill-tag" data-desc="all-MiniLM-L6-v2 embeddings to map extracted skills onto an ontology (Career AI Agent).">Sentence-Transformers</div>
-                        <div class="skill-tag" data-desc="Noun-phrase skill extraction from résumé text (Career AI Agent).">spaCy</div>
-                        <div class="skill-tag" data-desc="AST-level SQL safety validation: only a single SELECT is allowed (QueryMind).">sqlglot</div>
-                    </div>
-                </div>
-
-                <div class="skill-category-card glass-panel">
-                    <div class="category-header">
-                        <i class="fa-solid fa-brain category-icon"></i>
-                        <h3>Data &amp; ML</h3>
-                    </div>
-                    <div class="skill-list">
-                        <div class="skill-tag" data-desc="Data loading, filtering, ranking and evaluation outputs across projects.">pandas</div>
-                        <div class="skill-tag" data-desc="Numerical work and vectorised operations.">NumPy</div>
-                        <div class="skill-tag" data-desc="Classification metrics and reports for the emotion classifier evaluation.">scikit-learn</div>
-                        <div class="skill-tag" data-desc="Cosine-similarity matching in PackVote and the Career AI Agent.">Similarity Ranking</div>
-                        <div class="skill-tag" data-desc="Charts for EDA and model evaluation (confusion matrices, metric plots).">Matplotlib / Seaborn</div>
-                        <div class="skill-tag" data-desc="Cleaning and exploring tabular datasets.">Exploratory Data Analysis</div>
-                    </div>
-                </div>
-
-                <div class="skill-category-card glass-panel">
-                    <div class="category-header">
-                        <i class="fa-solid fa-code category-icon"></i>
-                        <h3>Languages</h3>
-                    </div>
-                    <div class="skill-list">
-                        <div class="skill-tag" data-desc="Primary language: ML/NLP pipelines, the QueryMind engine, FastAPI backends.">Python</div>
-                        <div class="skill-tag" data-desc="Joins, aggregations and subqueries; PostgreSQL schemas and read-only roles.">SQL</div>
-                        <div class="skill-tag" data-desc="ASP.NET Core Web APIs with EF Core (Apex Gym, QueryMind API).">C#</div>
-                        <div class="skill-tag" data-desc="React frontends and browser code, including this site.">JavaScript</div>
-                        <div class="skill-tag" data-desc="QueryMind's React frontend.">TypeScript</div>
-                        <div class="skill-tag" data-desc="Hand-written layouts and animations for this portfolio.">HTML / CSS</div>
-                    </div>
-                </div>
-
-                <div class="skill-category-card glass-panel">
-                    <div class="category-header">
-                        <i class="fa-solid fa-layer-group category-icon"></i>
-                        <h3>Backend &amp; Frontend</h3>
-                    </div>
-                    <div class="skill-list">
-                        <div class="skill-tag" data-desc="JWT role-based auth, EF Core with Npgsql, xUnit-tested controllers (Apex Gym).">ASP.NET Core</div>
-                        <div class="skill-tag" data-desc="REST backend with SQLAlchemy and PostgreSQL (PackVote).">FastAPI</div>
-                        <div class="skill-tag" data-desc="Application and demo databases, read-only roles (QueryMind, Apex Gym, PackVote).">PostgreSQL</div>
-                        <div class="skill-tag" data-desc="Covered in internship training at eTrilliumtech.">MongoDB</div>
-                        <div class="skill-tag" data-desc="React 19 + Vite (Apex Gym), React + TypeScript (QueryMind), React + Tailwind (PackVote).">React</div>
-                        <div class="skill-tag" data-desc="Quick data apps (Career AI Agent, Book Recommender).">Streamlit</div>
-                    </div>
-                </div>
-
-                <div class="skill-category-card glass-panel">
-                    <div class="category-header">
-                        <i class="fa-solid fa-cubes category-icon"></i>
-                        <h3>DevOps &amp; Testing</h3>
-                    </div>
-                    <div class="skill-list">
-                        <div class="skill-tag" data-desc="Multi-service stacks started with one docker compose up (QueryMind, Apex Gym, PackVote).">Docker / Compose</div>
-                        <div class="skill-tag" data-desc="CI with lint, tests and an end-to-end job on every pull request (QueryMind).">GitHub Actions</div>
-                        <div class="skill-tag" data-desc="Engine tests including a 188-case SQL safety corpus (QueryMind).">pytest</div>
-                        <div class="skill-tag" data-desc="55 API tests for auth, authorization and booking rules (Apex Gym).">xUnit</div>
-                        <div class="skill-tag" data-desc="Feature branches and pull requests.">Git</div>
-                        <div class="skill-tag" data-desc="Static site deployed automatically on every push (this portfolio).">Vercel</div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="skill-info-panel" class="skill-info-panel glass-panel hidden">
-                <i class="fa-solid fa-circle-info panel-icon"></i>
-                <div class="panel-content">
-                    <h4 id="panel-skill-name">Skill Name</h4>
-                    <p id="panel-skill-desc">Hover over a skill to see where I've used it.</p>
-                </div>
-            </div>
-        </section>
-        <section id="certifications" class="section cert-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Credentials</span>
-                <h2>Certifications & Accomplishments</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <div class="cert-filters" data-reveal="fade-up">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="ds">Data Science & ML</button>
-                <button class="filter-btn" data-filter="core">Data Engineering</button>
-            </div>
-
-            <div class="cert-grid" data-reveal="fade-up">
-                
-                <div class="cert-card glass-panel" data-category="ds">
-                    <div class="cert-image-container">
-                        <img src="assets/images/ibm_ds_methodology.png" alt="Data Science Methodology - IBM" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="view-btn"><i class="fa-solid fa-expand"></i> View Large</span>
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <span class="cert-issuer">IBM</span>
-                        <h4>Data Science Methodology</h4>
-                        <p class="cert-date">Issued: March 24, 2026</p>
-                        <p class="cert-desc">Focuses on structural stages for framing, modeling, evaluating, and addressing data science challenges.</p>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-panel" data-category="core">
-                    <div class="cert-image-container">
-                        <img src="assets/images/ibm_big_data.png" alt="Big Data 101 - IBM" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="view-btn"><i class="fa-solid fa-expand"></i> View Large</span>
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <span class="cert-issuer">IBM</span>
-                        <h4>Big Data 101</h4>
-                        <p class="cert-date">Issued: March 24, 2026</p>
-                        <p class="cert-desc">Covers core concepts of Hadoop ecosystems, Spark engines, and scalable MapReduce architectures.</p>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-panel" data-category="ds">
-                    <div class="cert-image-container">
-                        <img src="assets/images/deloitte_data_analytics.png" alt="Data Analytics Job Simulation - Deloitte" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="view-btn"><i class="fa-solid fa-expand"></i> View Large</span>
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <span class="cert-issuer">Deloitte</span>
-                        <h4>Data Analytics Job Simulation</h4>
-                        <p class="cert-date">Issued: February 18, 2026</p>
-                        <p class="cert-desc">Completed practical tasks in exploratory data analysis and forensic technology, mimicking real consultant workflows.</p>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-panel" data-category="ds">
-                    <div class="cert-image-container">
-                        <img src="assets/images/ihub_ml_applications.png" alt="Machine Learning & Its Applications - iHUB DivyaSampark" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="view-btn"><i class="fa-solid fa-expand"></i> View Large</span>
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <span class="cert-issuer">iHUB DivyaSampark, IIT Roorkee</span>
-                        <h4>Machine Learning & Its Applications</h4>
-                        <p class="cert-date">Issued: September 20, 2024</p>
-                        <p class="cert-desc">Completed a certified machine learning course conducted by iHUB DivyaSampark (IIT Roorkee) at LPU, Punjab.</p>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-panel" data-category="ds">
-                    <div class="cert-image-container">
-                        <img src="assets/images/linkedin_nlp_ml.png" alt="NLP with Python for Machine Learning - LinkedIn Learning" class="cert-img">
-                        <div class="cert-overlay">
-                            <span class="view-btn"><i class="fa-solid fa-expand"></i> View Large</span>
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <span class="cert-issuer">LinkedIn Learning</span>
-                        <h4>NLP with Python for ML</h4>
-                        <p class="cert-date">Issued: February 10, 2023</p>
-                        <p class="cert-desc">Text preprocessing, tokenization, vectorization and building machine learning models for language tasks.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="achievements" class="section achievements-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Competitions & Awards</span>
-                <h2>Key Achievements</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <div class="achievements-grid" data-reveal="fade-up">
-                
-                <div class="achievement-card-new glass-panel">
-                    <div class="ach-badge-glow">
-                        <i class="fa-solid fa-trophy text-glow-cyan"></i>
-                    </div>
-                    <div class="ach-content-new">
-                        <span class="ach-issuer-new">Lovely Professional University</span>
-                        <h3>Runner-Up, Group Discussion Competition</h3>
-                        <span class="ach-date-new">April 2025</span>
-                        <p>Placed second in a university group discussion competition.</p>
-                    </div>
-                </div>
-
-                <div class="achievement-card-new glass-panel">
-                    <div class="ach-badge-glow">
-                        <i class="fa-solid fa-award text-glow-purple"></i>
-                    </div>
-                    <div class="ach-content-new">
-                        <span class="ach-issuer-new">LPU Workshop</span>
-                        <h3>Runner-Up, Critical Thinking Challenge</h3>
-                        <span class="ach-date-new">September 2023</span>
-                        <p>Placed second in a timed problem-solving challenge at an LPU workshop.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact-section">
-            <div class="section-header" data-reveal="fade-up">
-                <span class="section-tag">Let's Connect</span>
-                <h2>Get In Touch</h2>
-                <div class="header-line"></div>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-card-info" data-reveal="fade-right">
-                    <h3>Let's talk</h3>
-                    <p>
-                        I'm looking for full-time roles in AI/ML, data science and full-stack development in Bengaluru, Hyderabad, Mumbai or Chennai. Email is the fastest way to reach me.
-                    </p>
-
-                    <div class="info-items">
-                        <a href="mailto:shahussain891@gmail.com" class="info-item glass-panel">
-                            <i class="fa-solid fa-envelope info-icon"></i>
-                            <div class="info-details">
-                                <span class="info-label">Email Me</span>
-                                <span class="info-value">shahussain891@gmail.com</span>
-                            </div>
-                        </a>
-                        <a href="tel:+919701105237" class="info-item glass-panel">
-                            <i class="fa-solid fa-phone info-icon"></i>
-                            <div class="info-details">
-                                <span class="info-label">Call / WhatsApp</span>
-                                <span class="info-value">+91 9701105237</span>
-                            </div>
-                        </a>
-                        <div class="info-item glass-panel">
-                            <i class="fa-solid fa-location-dot info-icon"></i>
-                            <div class="info-details">
-                                <span class="info-label">Location</span>
-                                <span class="info-value">Bengaluru, Karnataka, India</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="social-links-row">
-                        <a href="https://github.com/sha728" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/shahid-s/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://leetcode.com/u/shahid00/" target="_blank" rel="noopener" aria-label="LeetCode"><i class="fa-solid fa-code"></i></a>
-                    </div>
-                </div>
-
-                <div class="contact-form-container" data-reveal="fade-left">
-                    <form id="portfolio-contact-form" class="contact-form glass-panel">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="form-name">Name</label>
-                                <input type="text" id="form-name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="form-email">Email</label>
-                                <input type="email" id="form-email" placeholder="john@example.com" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="form-subject">Subject</label>
-                            <input type="text" id="form-subject" placeholder="Role at our team" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="form-message">Message</label>
-                            <textarea id="form-message" placeholder="Hi Shahid, I saw your portfolio and would like to discuss..." rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
-                            <span>Send Message</span> <i class="fa-regular fa-paper-plane"></i>
-                        </button>
-                    </form>
-                    <div id="form-success-message" class="form-success glass-panel hidden">
-                        <i class="fa-solid fa-circle-check success-icon"></i>
-                        <h3>Message sent</h3>
-                        <p>Thanks for reaching out. I'll reply by email.</p>
-                        <button id="btn-reset-form" class="btn btn-secondary">Send Another Message</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="footer-container">
-            <p>© 2026 Shaik Shahid Hussain. Crafted from scratch with HTML, CSS, and Vanilla JS.</p>
-            <div class="footer-bottom-links">
-                <a href="#home">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <div id="chatbot-container" class="chatbot-container closed">
-        
-        <div class="chatbot-header">
-            <div class="chatbot-avatar-status">
-                <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
-                <div class="bot-status-text">
-                    <h4>Quick Q&amp;A</h4>
-                    <span><span class="online-indicator"></span> Pre-written answers, not an AI model</span>
-                </div>
-            </div>
-            <button id="chatbot-close" aria-label="Close Chat"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        
-        <div id="chatbot-messages" class="chatbot-messages">
-            <div class="message bot-message">
-                <div class="message-text">
-                    Hi! I'm a simple Q&amp;A helper with pre-written answers about Shahid's skills, projects, experience and education. Try a button below or type a keyword.
-                </div>
-            </div>
-        </div>
-
-        <div class="chatbot-suggestions">
-            <button class="suggest-btn" data-query="core-skills">Core Skills</button>
-            <button class="suggest-btn" data-query="projects">Projects</button>
-            <button class="suggest-btn" data-query="experience">Experience</button>
-            <button class="suggest-btn" data-query="education">Education</button>
-            <button class="suggest-btn" data-query="contact">Contact Info</button>
-        </div>
-
-        <div class="chatbot-input-area">
-            <input type="text" id="chatbot-input" placeholder="Type a question..." autocomplete="off">
-            <button id="chatbot-send" aria-label="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
-        </div>
-    </div>
-
-    <button id="chatbot-trigger" class="chatbot-trigger" aria-label="Open quick Q&amp;A">
-        <i class="fa-solid fa-comment-dots"></i>
-        <span class="trigger-tooltip">Quick Q&amp;A</span>
-    </button>
-
-    <div id="cert-modal" class="cert-modal hidden">
-        <button id="modal-close" class="modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-content">
-            <img id="modal-img" src="" alt="Enlarged Certificate">
-            <h3 id="modal-title">Certificate Title</h3>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

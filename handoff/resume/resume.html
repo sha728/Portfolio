@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaik Shahid Hussain - Resume</title>
+<!--
+  Resume source. Build the PDF with handoff/resume/build.mjs (Chromium print to A4);
+  the font is embedded in the PDF, so it looks the same everywhere.
+  ATS rules: one column, standard section names, real text (no images or icons),
+  no tables, "Mon YYYY" dates, short plain bullets. Every claim is checked against
+  the code in github.com/sha728.
+-->
+<style>
+  @page { size: A4; margin: 11mm 14mm 10mm; }
+  * { box-sizing: border-box; }
+  html { font-variant-ligatures: none; }
+  body { margin: 0; font: 10pt/1.3 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; color: #111; }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; margin-bottom: 6pt; }
+  h1 { font-size: 24pt; font-weight: normal; font-variant: small-caps; letter-spacing: 1pt; margin: 0 0 2pt; }
+  .contact { font-size: 9.8pt; margin: 0; }
+  .contact .sep { padding: 0 5pt; color: #666; }
+
+  h2 {
+    font-size: 12.5pt; font-weight: normal; font-variant: small-caps; letter-spacing: .6pt;
+    margin: 8pt 0 3.5pt; padding-bottom: 1pt; border-bottom: .8pt solid #111;
+  }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
+  .right { white-space: nowrap; }
+  .entry { margin-bottom: 5pt; }
+  .entry:last-child { margin-bottom: 0; }
+  .org { font-weight: bold; }
+  .role, .meta { font-style: italic; font-size: 9.8pt; }
+  .links { font-size: 9.6pt; }
+  .links .sep { padding: 0 4pt; color: #666; }
+  ul { margin: 2pt 0 0; padding-left: 14pt; }
+  li { margin: 0 0 1.2pt; padding-left: 2pt; }
+  li::marker { font-size: 8pt; }
+  .summary { text-align: justify; }
+  .skills p { margin-bottom: 1.5pt; }
+  .skills b { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Shaik Shahid Hussain</h1>
+  <p class="contact">Bengaluru, India<span class="sep">|</span>+91 97011 05237<span class="sep">|</span><a href="mailto:shahussain891@gmail.com">shahussain891@gmail.com</a></p>
+  <p class="contact"><a href="https://www.linkedin.com/in/shahid-s/">linkedin.com/in/shahid-s</a><span class="sep">|</span><a href="https://github.com/sha728">github.com/sha728</a><span class="sep">|</span><a href="https://portfolio-4aq6.vercel.app">portfolio-4aq6.vercel.app</a></p>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">Full-stack software engineer and 2026 Computer Science graduate. I build and ship data-heavy web products with Python, TypeScript and PostgreSQL, from the database to the interface, including What If XI, a live cricket analytics and gaming platform used on desktop and mobile.</p>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span class="org">eTrilliumtech Technologies</span><span class="right">Jul 2026 - Present</span></div>
+  <div class="row"><span class="role">Engineering Intern</span><span class="right role">Bengaluru, India</span></div>
+  <ul>
+    <li>Built a gym management system end to end in two weeks with ASP.NET Core, PostgreSQL, React and Docker.</li>
+    <li>Added secure role-based login and wrote 55 automated tests for bookings and access rules.</li>
+    <li>Developing features for an unreleased legal practice-management product.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span><span class="org">What If XI</span> <span class="meta">| Python, FastAPI, PostgreSQL, Next.js, TypeScript</span></span><span class="right">Nov 2026 - Dec 2026</span></div>
+  <p class="links"><a href="https://whatifxi.com">whatifxi.com</a><span class="sep">|</span><a href="https://github.com/sha728/whatifxi">github.com/sha728/whatifxi</a></p>
+  <ul>
+    <li>Built and launched a cricket stats and game site with live multiplayer auctions over WebSockets.</li>
+    <li>Processed 10M+ ball-by-ball records into PostgreSQL through a weekly pipeline, backed by 160+ tests and CI.</li>
+    <li>Created a match simulator whose predicted scores land within 2% of real IPL results on unseen matches.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="org">QueryMind</span> <span class="meta">| Python, LLMs, ASP.NET Core, React, PostgreSQL, Docker</span></span><span class="right">Oct 2026</span></div>
+  <p class="links"><a href="https://github.com/sha728/querymind">github.com/sha728/querymind</a></p>
+  <ul>
+    <li>Built an AI tool that answers plain-English questions about a database by writing SQL and drawing a chart.</li>
+    <li>Reached 81% accuracy on Spider, a standard public text-to-SQL benchmark, using its official scorer.</li>
+    <li>Blocked every unsafe query in testing (152 of 152), so the AI can only read data, never change it.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="org">PackVote</span> <span class="meta">| Python, FastAPI, PostgreSQL, React, Gemini API</span></span><span class="right">Jan 2026 - Mar 2026</span></div>
+  <p class="links"><a href="https://github.com/sha728/PackVoted">github.com/sha728/PackVoted</a></p>
+  <ul>
+    <li>Built a group-trip planner that recommends destinations the whole group is happy with, not just the majority.</li>
+    <li>Ranked 95 destinations so the least-happy traveller is protected, with itineraries from the Gemini API.</li>
+    <li>Co-authored an IEEE-format research paper on the system and its fairness-aware ranking.</li>
+  </ul>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, TypeScript, JavaScript, SQL, C#, HTML, CSS</p>
+  <p><b>Backend and Data:</b> FastAPI, ASP.NET Core, REST APIs, WebSockets, PostgreSQL, DuckDB, MongoDB, pandas</p>
+  <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Vite</p>
+  <p><b>AI and ML:</b> LLM APIs, Hugging Face Transformers, spaCy, scikit-learn</p>
+  <p><b>Testing and DevOps:</b> pytest, Playwright, xUnit, Docker, GitHub Actions, CI/CD, Git</p>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="org">Lovely Professional University</span><span class="right">Aug 2022 - May 2026</span></div>
+  <div class="row"><span class="role">B.Tech, Computer Science and Engineering; Minor in DevOps Engineering</span><span class="right role">CGPA: 7.56</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span class="org">Narayana Junior College, Tirupati</span><span class="right">Jun 2020 - Mar 2022</span></div>
+  <div class="row"><span class="role">Intermediate (Class XII)</span><span class="right role">Percentage: 83%</span></div>
+</div>
+
+<h2>Certifications and Achievements</h2>
+<ul>
+  <li>IBM Data Science Methodology and Big Data 101; Deloitte Data Analytics Job Simulation (2026); Machine Learning and Its Applications, IIT Roorkee iHUB (2024).</li>
+  <li>Runner-up, Group Discussion Competition, LPU (2025); Runner-up, Critical Thinking Challenge, LPU (2023).</li>
+</ul>
+
+</body>
+</html>
