@@ -104,4 +104,4 @@ data.
 > CSE grad (LPU '26) · Engineering intern @ eTrilliumtech · Text-to-SQL, NLP & full-stack (Python, React, .NET) · QueryMind: 81.1% on Spider dev
 
 **Location:** Bengaluru, India
-**Website:** https://portfolio-4aq6.vercel.app
+**Website:** https://shahid-hussain.vercel.app
