@@ -9,21 +9,21 @@
   <meta property="og:description" content="Data-heavy products, built end to end and measured. What If XI (whatifxi.com) and QueryMind.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shahid-hussain.vercel.app/">
-  <meta property="og:image" content="https://shahid-hussain.vercel.app/assets/images/whatifxi/match.jpg">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta property="og:image" content="https://shahid-hussain.vercel.app/assets/images/portrait.jpg">
+  <meta name="theme-color" content="#07080d">
   <script>
-    // Apply the saved or system theme before the page paints, so it never flashes.
+    // Dark by default; apply a saved choice before the page paints, so it never flashes.
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t !== 'light') t = 'dark';
       document.documentElement.dataset.theme = t;
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -32,6 +32,7 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><canvas id="waves"></canvas></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
@@ -39,7 +40,6 @@
       <a href="#" class="mark">Shaik Shahid Hussain</a>
       <nav aria-label="Sections">
         <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="assets/docs/resume.pdf" class="nav-cv" download="Shaik_Shahid_Hussain_Resume.pdf">Resume</a>
@@ -53,233 +53,179 @@
 
   <main id="main">
 
-    <!-- Intro -->
-    <section class="wrap intro">
-      <div class="intro-text">
-        <p class="eyebrow">Software engineer, Bengaluru</p>
-        <h1>I build data-heavy products end to end, and I check that they work.</h1>
-        <p class="lede">
-          I'm a 2026 computer science graduate and an engineering intern at eTrilliumtech.
-          My latest project, <a href="https://whatifxi.com" target="_blank" rel="noopener">What If XI</a>,
-          turns ten million cricket deliveries into a stats site and a match simulator that plays out
-          drafts, live auctions and full seasons.
-        </p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#work">See my work</a>
-          <a class="btn" href="assets/docs/resume.pdf" download="Shaik_Shahid_Hussain_Resume.pdf">Download resume</a>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="status"><i></i>Open to full-time roles</p>
+          <h1>Shaik Shahid Hussain</h1>
+          <p class="role">Full-stack, backend and data engineer</p>
+          <p class="hero-lede">I build data-heavy products end to end, then check them against reality.</p>
+          <p class="acts"><a class="btn btn-solid" href="#work">See my work</a><a class="btn" href="assets/docs/resume.pdf" download="Shaik_Shahid_Hussain_Resume.pdf">Download resume</a></p>
+        </div>
+        <div class="stage">
+          <canvas id="stage" aria-hidden="true"></canvas>
+          <div class="stage-tabs" id="stage-tabs" role="group" aria-label="Projects at a glance">
+            <button type="button" aria-pressed="true"><b>10M+</b><span>cricket balls behind a live simulator</span></button>
+            <button type="button" aria-pressed="false"><b>81.1%</b><span>on a public text-to-SQL benchmark</span></button>
+            <button type="button" aria-pressed="false"><b>95</b><span>destinations, ranked so nobody loses out</span></button>
+          </div>
         </div>
       </div>
-
-      <aside class="profile" aria-label="At a glance">
-        <img class="profile-photo" src="assets/images/portrait.jpg" alt="Portrait of Shaik Shahid Hussain" width="480" height="552">
-        <dl class="glance">
-          <div><dt>Now</dt><dd>Engineering intern, eTrilliumtech</dd></div>
-          <div><dt>Looking for</dt><dd>Full-time full-stack, backend or data roles</dd></div>
-          <div><dt>Where</dt><dd>Bengaluru, Hyderabad, Chennai or Mumbai</dd></div>
-          <div><dt>Education</dt><dd>B.Tech CSE, LPU, 2026</dd></div>
-        </dl>
-        <p class="profile-links">
-          <a href="mailto:shahussain891@gmail.com">Email</a>
-          <a href="https://github.com/sha728" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/shahid-s/" target="_blank" rel="noopener">LinkedIn</a>
-        </p>
-      </aside>
     </section>
 
-    <!-- Work -->
-    <section id="work" class="work">
-      <div class="wrap">
-        <h2 class="section-title"><span class="num">01</span>Selected work</h2>
-      </div>
+    <div id="work" class="wrap work">
+      <h2 class="title">Don't read about it. Try it.</h2>
 
       <!-- What If XI -->
-      <article id="whatifxi" class="case">
-        <div class="wrap">
-          <div class="case-head">
-            <div>
-              <p class="kicker">Live product · Full-stack · Simulation</p>
-              <h3>What If XI</h3>
-              <p class="case-lede">
-                A cricket stats site and game. Look up any player since 2001, then draft an all-time XI,
-                run an IPL auction with friends, or take a real squad through a season, with every match
-                simulated ball by ball from real records.
-              </p>
-            </div>
-            <div class="case-links">
-              <a class="btn btn-solid" href="https://whatifxi.com" target="_blank" rel="noopener">Open whatifxi.com ↗</a>
-              <a class="btn" href="https://github.com/sha728/whatifxi" target="_blank" rel="noopener">Source ↗</a>
-            </div>
+      <article id="whatifxi" class="panel">
+        <div class="panel-text">
+          <h3>What If XI</h3>
+          <p class="hook">A cricket simulator, live at whatifxi.com.</p>
+          <p>Draft an all-time XI, outbid friends in a live auction, then watch every ball play out. On 72 IPL matches it had never seen, its average first-innings total came within <strong>1.7%</strong> of the real one.</p>
+          <ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>DuckDB</li><li>Next.js</li><li>TypeScript</li></ul>
+          <p class="acts"><a class="btn btn-solid" href="https://whatifxi.com" target="_blank" rel="noopener">Open whatifxi.com ↗</a><a class="btn" href="https://github.com/sha728/whatifxi" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="panel-demo">
+          <p class="demo-title">Win the last over</p>
+          <div class="game" id="game" role="group" aria-label="Last over chase, a small game">
+          <div class="board">
+            <p class="need"><b id="g-need">14</b><span id="g-need-label">to win from 6 balls</span></p>
+            <ol class="over" id="g-over" aria-label="This over"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
           </div>
-
-          <div class="visual-pair">
-            <figure class="shot">
-              <img src="assets/images/whatifxi/match.jpg" alt="A simulated IPL match: result, player of the match and a ball-by-ball scoreboard with a win-probability bar" width="1920" height="1200" loading="eager">
-              <figcaption>Ball-by-ball replay of a simulated match.</figcaption>
-            </figure>
-            <figure class="shot phone">
-              <img src="assets/images/whatifxi/phone-draft.jpg" alt="The XI draft on a phone" width="780" height="1688" loading="eager">
-              <figcaption>The XI draft on a phone.</figcaption>
-            </figure>
+          <svg class="field" viewBox="0 0 400 220" aria-hidden="true">
+            <ellipse class="rope" cx="200" cy="110" rx="176" ry="92"/>
+            <ellipse class="ring" cx="200" cy="110" rx="92" ry="48"/>
+            <rect class="strip" x="193" y="86" width="14" height="48"/>
+            <g id="g-lines"></g>
+            <circle id="g-ball" class="ball" cx="200" cy="92" r="5"/>
+          </svg>
+          <p class="call" id="g-call" role="status">Last pair at the crease. One wicket ends it.</p>
+          <div class="shots" id="g-shots">
+            <button type="button" data-shot="0"><b>Nudge</b><span></span></button>
+            <button type="button" data-shot="1"><b>Drive</b><span></span></button>
+            <button type="button" data-shot="2"><b>Swing</b><span></span></button>
           </div>
-
-          <dl class="figures">
-            <div><dt>Deliveries processed</dt><dd>10M+</dd><p>Every match on Cricsheet since 2001, rebuilt by CI every week.</p></div>
-            <div><dt>Off real first-innings totals</dt><dd>1.7%</dd><p>On 72 IPL matches the model never saw.</p></div>
-            <div><dt>API tests</dt><dd>163</dd><p>Plus Playwright browser tests against the full data.</p></div>
-          </dl>
-
-          <div class="case-body">
-            <div>
-              <h4 class="sub">What I built</h4>
-              <ul class="ticks">
+          <div class="after" id="g-after" hidden>
+            <button type="button" class="btn btn-red" id="g-again">Bat again</button>
+            <a class="btn btn-chalk" href="https://whatifxi.com" target="_blank" rel="noopener">Play a full season ↗</a>
+          </div>
+          <div class="chance"><span>Win chance with perfect play</span><b id="g-chance">50%</b><i><em id="g-bar"></em></i></div>
+        </div>
+          <p class="fine">Odds from 10,916 IPL death-over balls (2024–26) and the simulator's own chase formula. Player ratings and extras left out.</p>
+        </div>
+        <details class="more"><summary>Deep dive</summary><div class="more-body">
+<ul class="ticks">
                 <li><strong>Data pipeline:</strong> Cricsheet to one row per delivery in Parquet, aggregated in DuckDB and loaded into Postgres, with a spot-check that recounts players from the raw files.</li>
                 <li><strong>Match simulator:</strong> each ball decided from batter and bowler ratings (log5), adjusted for phase, chase and conditions, with ratings corrected for league strength.</li>
                 <li><strong>Real-time games:</strong> multiplayer IPL auction rooms over WebSockets with real purse and squad rules and bots for empty seats, then a full season with playoffs.</li>
                 <li><strong>Web app:</strong> server-rendered Next.js player pages and match replays, usable down to 320-pixel phones.</li>
               </ul>
-            </div>
-            <div class="note">
+<div class="note">
               <h4 class="sub">The hard part</h4>
               <p>Scores, boundaries and wickets land within 2% of reality, but the simulator calls IPL winners only about half the time across 1,041 replayed matches. That matches the data: season win rates spread like coin flips. I documented it instead of tuning the number up, and the same check caught a leak in my own validation, which I fixed.</p>
-              <a class="more" href="https://github.com/sha728/whatifxi/blob/main/docs/simulator.md" target="_blank" rel="noopener">Simulator write-up ↗</a>
+              <a class="writeup" href="https://github.com/sha728/whatifxi/blob/main/docs/simulator.md" target="_blank" rel="noopener">Simulator write-up ↗</a>
             </div>
-          </div>
-          <p class="stack"><span>Stack</span> Python · FastAPI · PostgreSQL · DuckDB · Next.js · React · TypeScript · Playwright · GitHub Actions</p>
-        </div>
+</div></details>
       </article>
 
       <!-- QueryMind -->
-      <article id="querymind" class="case">
-        <div class="wrap">
-          <div class="case-head">
-            <div>
-              <p class="kicker">AI engineering · Text to SQL</p>
-              <h3>QueryMind</h3>
-              <p class="case-lede">
-                Ask a database a question in plain English and get back a safe, read-only SQL query, its result
-                and a chart. The engine is benchmarked on a public dataset, not just demoed.
-              </p>
+      <article id="querymind" class="panel">
+        <div class="panel-text">
+          <h3>QueryMind</h3>
+          <p class="hook">Ask a database in plain English, get safe SQL back.</p>
+          <p>It gets <strong>81.1%</strong> of all 1,034 questions right on the Spider 1.0 dev set, zero-shot, using the official scorer. Its safety tests block 152 of 152 unsafe statements.</p>
+          <ul class="chips"><li>Python</li><li>sqlglot</li><li>ASP.NET Core</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
+          <p class="acts"><a class="btn" href="https://github.com/sha728/querymind" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="panel-demo">
+          <p class="demo-title">Try to wreck my database</p>
+          <div class="sql" id="sql">
+            <div class="sql-picks" role="group" aria-label="Queries to try">
+              <button type="button" data-q="0" aria-pressed="true">Drop a table</button>
+              <button type="button" data-q="1" aria-pressed="false">Hide a delete inside a SELECT</button>
+              <button type="button" data-q="2" aria-pressed="false">Freeze it for an hour</button>
+              <button type="button" data-q="3" aria-pressed="false">Read the password file</button>
+              <button type="button" data-q="4" aria-pressed="false">Ask nicely</button>
             </div>
-            <div class="case-links">
-              <a class="btn" href="https://github.com/sha728/querymind" target="_blank" rel="noopener">Source ↗</a>
+            <div class="sql-out" aria-live="polite">
+              <pre><code id="sql-code">DROP TABLE customers</code></pre>
+              <p class="verdict no" id="sql-verdict"><b>Blocked</b><span>Statement type 'Drop' is not allowed; only read-only SELECT queries can run.</span></p>
             </div>
           </div>
-
-          <ol class="flow" aria-label="How a question is answered">
+          <p class="fine">Verdicts recorded from QueryMind's real validator.</p>
+        </div>
+        <details class="more"><summary>Deep dive</summary><div class="more-body">
+<ol class="flow" aria-label="How a question is answered">
             <li>Question</li><li>LLM writes SQL</li><li>AST safety check</li><li>Read-only run</li><li>Rows and chart</li>
           </ol>
-
-          <dl class="figures">
-            <div><dt>Execution accuracy</dt><dd>81.1%</dd><p>839 of 1,034 on the full Spider 1.0 dev set, zero-shot, official scorer.</p></div>
-            <div><dt>Unsafe statements blocked</dt><dd>152/152</dd><p>Before anything touches the database.</p></div>
-            <div><dt>Services, one command</dt><dd>5</dd><p>Started together with Docker Compose, CI on every PR.</p></div>
-          </dl>
-
-          <div class="case-body">
-            <div>
-              <h4 class="sub">What I built</h4>
-              <ul class="ticks">
+<ul class="ticks">
                 <li><strong>Engine and harness:</strong> a Python text-to-SQL engine with a reproducible evaluation harness that scores it with the official Spider matcher, broken down by difficulty (90.7% easy to 60.2% extra hard).</li>
                 <li><strong>Safety layer:</strong> a sqlglot AST validator that allows exactly one SELECT, plus a read-only role and transaction with a timeout and row cap, so safety doesn't depend on the prompt.</li>
                 <li><strong>The product:</strong> React UI and ASP.NET Core API in front of the engine, with results drawn as a chart.</li>
               </ul>
-            </div>
-            <div class="note">
+<div class="note">
               <h4 class="sub">The hard part</h4>
               <p>Keeping the claims honest. Schema linking, few-shot examples and self-correction are built and switchable, but I haven't measured their effect yet, so the 81.1% is quoted for the plain zero-shot setup only and the README says exactly that.</p>
             </div>
-          </div>
-          <p class="stack"><span>Stack</span> Python · sqlglot · gpt-oss-120b · ASP.NET Core · React · TypeScript · PostgreSQL · Docker</p>
-        </div>
+</div></details>
       </article>
 
       <!-- PackVote -->
-      <article id="packvote" class="case">
-        <div class="wrap">
-          <div class="case-head">
-            <div>
-              <p class="kicker">Recommender · Full-stack · Research paper</p>
-              <h3>PackVote</h3>
-              <p class="case-lede">
-                Group trips stall because everyone wants something different. PackVote collects each
-                traveller's preferences privately and recommends Indian destinations the whole group can
-                live with, not just the average of the group.
-              </p>
-            </div>
-            <div class="case-links">
-              <a class="btn" href="https://github.com/sha728/PackVoted" target="_blank" rel="noopener">Source ↗</a>
-            </div>
+      <article id="packvote" class="panel">
+        <div class="panel-text">
+          <h3>PackVote</h3>
+          <p class="hook">Group trips without anyone getting outvoted.</p>
+          <p>The best group score can still leave someone miserable. PackVote counts the least happy person too. I co-authored an IEEE-format paper on the ranking.</p>
+          <ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>Gemini API</li></ul>
+          <p class="acts"><a class="btn" href="https://github.com/sha728/PackVoted" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="panel-demo">
+          <p class="demo-title">Pick how four friends decide</p>
+          <div class="trip" id="trip">
+          <div class="trip-pick" role="group" aria-label="How to choose">
+            <button type="button" data-mode="avg" aria-pressed="true">Best group score</button>
+            <button type="button" data-mode="fair" aria-pressed="false">Count the unhappiest</button>
           </div>
-
-          <div class="formula" role="img" aria-label="Final score equals 0.7 times the group score plus 0.3 times the least satisfied member's score, with a penalty if anyone scores below 30 percent">
-            <p class="formula-line">score = 0.7 × group&nbsp;average + 0.3 × least&nbsp;satisfied&nbsp;member</p>
-            <p class="formula-note">penalised when anyone is below 30% · disagreement flagged · top five mixed across beach, mountains, heritage and wildlife</p>
-          </div>
-
-          <div class="case-body">
-            <div>
-              <h4 class="sub">What I built</h4>
-              <ul class="ticks">
+          <p class="trip-dest" aria-live="polite"><b id="trip-name">Vrindavan</b><span id="trip-note">One friend is only 33% happy.</span></p>
+          <ul class="trip-bars" id="trip-bars">
+            <li><span>Beaches and heritage</span><i><em style="width:45%"></em></i><b>45%</b></li>
+            <li><span>Adventure and temples</span><i><em style="width:74%"></em></i><b>74%</b></li>
+            <li class="low"><span>Nature and beaches</span><i><em style="width:33%"></em></i><b>33%</b></li>
+            <li><span>Temples, warm weather</span><i><em style="width:88%"></em></i><b>88%</b></li>
+          </ul>
+        </div>
+          <p class="fine">An example group, run through PackVote's real scorer and its 95 destinations.</p>
+        </div>
+        <details class="more"><summary>Deep dive</summary><div class="more-body">
+<p class="formula">score = 0.7 × group score + 0.3 × least satisfied member</p>
+<ul class="ticks">
                 <li><strong>Scoring engine:</strong> hard constraints (budget ceiling, places to avoid, trip length) filter 95 destinations, then budget, climate, activity and cosine-similarity vibe scores are weighted by what each person said matters.</li>
                 <li><strong>Fair ranking:</strong> a least-misery term so one unhappy traveller can't be outvoted into a trip they hate.</li>
                 <li><strong>The app:</strong> FastAPI and PostgreSQL with JWT auth, private tokenised preference forms, and a React front end. Gemini writes the day-by-day itinerary from an Open-Meteo forecast.</li>
               </ul>
-            </div>
-            <div class="note">
-              <h4 class="sub">Outcome</h4>
-              <p>Co-authored an IEEE-format paper describing the system and its fairness-aware ranking.</p>
-            </div>
-          </div>
-          <p class="stack"><span>Stack</span> Python · FastAPI · PostgreSQL · React · Tailwind · Gemini API · Docker</p>
-        </div>
+</div></details>
       </article>
+    </div>
 
-      <!-- Smaller projects -->
-      <div class="wrap">
-        <h4 class="sub">Also</h4>
-        <ul class="also">
-          <li><a href="https://github.com/sha728/Career-Ai-Agent" target="_blank" rel="noopener">Career AI Agent ↗</a><span>Turns a PDF résumé and a GitHub profile into a ranked learning roadmap with spaCy and Sentence-Transformers.</span></li>
-          <li><a href="https://github.com/sha728/Book-Recommendation-System" target="_blank" rel="noopener">Mood-Based Book Recommender ↗</a><span>Labels 6,810 books with a DistilRoBERTa emotion classifier and recommends by mood.</span></li>
-        </ul>
-      </div>
-    </section>
-
-
-    <!-- Experience -->
-    <section id="experience" class="wrap block">
-      <h2 class="section-title"><span class="num">02</span>Experience</h2>
-      <div class="job">
-        <div class="job-meta">
-          <p class="job-when">Jul 2026 – present</p>
-          <p class="job-where">Bengaluru</p>
-        </div>
-        <div>
-          <h3 class="job-title">Engineering Intern, eTrilliumtech Technologies</h3>
-          <ul class="ticks">
+    <!-- About -->
+    <section id="about" class="wrap about">
+      <img src="assets/images/portrait.jpg" alt="Shaik Shahid Hussain" width="480" height="552" loading="lazy">
+      <div>
+        <h2 class="title">I like messy data and answers you can check.</h2>
+        <p>I'm an engineering intern at eTrilliumtech in Bengaluru, where I built a gym management system with 55 tests in about two weeks. I finished my B.Tech in computer science at LPU in 2026, and I'm looking for a full-time role in Bengaluru, Hyderabad, Chennai or Mumbai.</p>
+        <div class="stack-more">
+        <details class="more"><summary>Internship</summary><div class="more-body">
+<p><strong>Engineering Intern, eTrilliumtech Technologies.</strong> Jul 2026 – present, Bengaluru.</p>
+<ul class="ticks">
             <li>Built <strong>Apex Gym Management</strong> in about two weeks: an ASP.NET Core Web API (.NET 10) with EF Core on PostgreSQL, JWT role-based auth for admins and members, and a React 19 frontend, all started with Docker Compose. <a href="https://github.com/sha728/gym-management-system" target="_blank" rel="noopener">Code ↗</a></li>
             <li>Wrote <strong>55 xUnit tests</strong> covering authentication, authorization and booking rules: time conflicts, duplicate bookings and ownership.</li>
             <li>Developing features for an unreleased legal practice-management product, using spec-driven development.</li>
           </ul>
-          <p class="tags">C# · ASP.NET Core · EF Core · PostgreSQL · React · xUnit · Docker</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="wrap block">
-      <h2 class="section-title"><span class="num">03</span>About</h2>
-      <div class="about">
-        <div>
-          <p class="about-lede">I like problems where the data is messy and the answer has to be checked against reality.</p>
-          <p>I'm comfortable owning a feature from the database schema to the last pixel on a phone, and I write down what I measured and what I didn't. Most of my work is in Python and TypeScript, with C# and .NET from my internship.</p>
-          <dl class="facts">
-            <div><dt>Education</dt><dd>B.Tech, Computer Science and Engineering, Lovely Professional University, 2022–2026. Minor in DevOps Engineering. CGPA 7.56.</dd></div>
-            <div><dt>Awards</dt><dd>Runner-up, Group Discussion Competition, LPU (2025). Runner-up, Critical Thinking Challenge, LPU (2023).</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="skills">
+<p class="stack"><span>Stack</span> C# · ASP.NET Core · EF Core · PostgreSQL · React · xUnit · Docker</p>
+</div></details>
+<details class="more"><summary>Skills</summary><div class="more-body">
+<div class="skills">
         <div><h4>Languages</h4><p>Python, TypeScript, JavaScript, SQL, C#, HTML and CSS</p></div>
         <div><h4>Backend and data</h4><p>FastAPI, ASP.NET Core, EF Core, PostgreSQL, DuckDB, MongoDB, pandas, NumPy</p></div>
         <div><h4>Frontend</h4><p>Next.js, React, Tailwind CSS, Vite, Streamlit</p></div>
@@ -287,39 +233,46 @@
         <div><h4>Testing and delivery</h4><p>pytest, xUnit, Playwright, Docker, GitHub Actions, Render, Vercel</p></div>
       </div>
 
-      <h4 class="sub sub-gap">Certifications</h4>
-      <ul class="certs">
+
+</div></details>
+<details class="more"><summary>Education, awards and certificates</summary><div class="more-body">
+<p>B.Tech, Computer Science and Engineering, Lovely Professional University, 2022–2026. Minor in DevOps Engineering. CGPA 7.56.</p><p>Runner-up, Group Discussion Competition, LPU (2025). Runner-up, Critical Thinking Challenge, LPU (2023).</p>
+<ul class="certs">
         <li><span>Data Science Methodology</span><span>IBM · 2026</span><a href="assets/images/ibm_ds_methodology.png" target="_blank" rel="noopener">View</a></li>
         <li><span>Big Data 101</span><span>IBM · 2026</span><a href="assets/images/ibm_big_data.png" target="_blank" rel="noopener">View</a></li>
         <li><span>Data Analytics Job Simulation</span><span>Deloitte · 2026</span><a href="assets/images/deloitte_data_analytics.png" target="_blank" rel="noopener">View</a></li>
         <li><span>Machine Learning and Its Applications</span><span>iHUB DivyaSampark, IIT Roorkee · 2024</span><a href="assets/images/ihub_ml_applications.png" target="_blank" rel="noopener">View</a></li>
         <li><span>NLP with Python for Machine Learning</span><span>LinkedIn Learning · 2023</span><a href="assets/images/linkedin_nlp_ml.png" target="_blank" rel="noopener">View</a></li>
       </ul>
+</div></details>
+<details class="more"><summary>Two smaller projects</summary><div class="more-body">
+<p><a href="https://github.com/sha728/Career-Ai-Agent" target="_blank" rel="noopener">Career AI Agent ↗</a> turns a PDF résumé and a GitHub profile into a ranked learning roadmap with spaCy and Sentence-Transformers.</p><p><a href="https://github.com/sha728/Book-Recommendation-System" target="_blank" rel="noopener">Mood-Based Book Recommender ↗</a> labels 6,810 books with a DistilRoBERTa emotion classifier and recommends by mood.</p>
+</div></details>
+        </div>
+      </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <h2 class="section-title"><span class="num">04</span>Contact</h2>
-        <div class="contact-grid">
-          <div>
-            <p class="contact-lede">Hiring for a software role? Email is the fastest way to reach me.</p>
-            <ul class="links">
+    <section id="contact" class="wrap">
+      <div class="contact">
+        <div>
+          <h2 class="title">Hiring? Let's talk.</h2>
+          <p>Email is the fastest way to reach me.</p>
+          <ul class="links">
               <li><span>Email</span><a href="mailto:shahussain891@gmail.com">shahussain891@gmail.com</a></li>
               <li><span>Phone</span><a href="tel:+919701105237">+91 97011 05237</a></li>
               <li><span>GitHub</span><a href="https://github.com/sha728" target="_blank" rel="noopener">github.com/sha728</a></li>
               <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/shahid-s/" target="_blank" rel="noopener">linkedin.com/in/shahid-s</a></li>
               <li><span>Resume</span><a href="assets/docs/resume.pdf" download="Shaik_Shahid_Hussain_Resume.pdf">Download PDF</a></li>
             </ul>
-          </div>
-          <form id="contact-form" class="form" novalidate>
+        </div>
+        <form id="contact-form" class="form" novalidate>
             <label>Name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
             <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
             <label>Message<textarea id="f-message" name="message" rows="5" required></textarea></label>
             <button type="submit" class="btn btn-solid">Send message</button>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
-        </div>
       </div>
     </section>
   </main>
