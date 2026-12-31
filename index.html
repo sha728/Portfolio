@@ -32,7 +32,8 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><canvas id="waves"></canvas></div>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><canvas id="waves"></canvas><canvas id="stage"></canvas></div>
+  <canvas id="pointer" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
@@ -64,7 +65,7 @@
           <p class="acts"><a class="btn btn-solid" href="#work">See my work</a><a class="btn" href="assets/docs/resume.pdf" download="Shaik_Shahid_Hussain_Resume.pdf">Download resume</a></p>
         </div>
         <div class="stage">
-          <canvas id="stage" aria-hidden="true"></canvas>
+          <div class="spot" data-shape="hero"></div>
           <div class="stage-tabs" id="stage-tabs" role="group" aria-label="Projects at a glance">
             <button type="button" aria-pressed="true"><b>10M+</b><span>cricket balls behind a live simulator</span></button>
             <button type="button" aria-pressed="false"><b>81.1%</b><span>on a public text-to-SQL benchmark</span></button>
@@ -78,15 +79,16 @@
       <h2 class="title">Don't read about it. Try it.</h2>
 
       <!-- What If XI -->
-      <article id="whatifxi" class="panel">
-        <div class="panel-text">
+      <article id="whatifxi" class="scene">
+        <div class="spot" data-shape="ball"></div>
+        <div class="scene-text">
           <h3>What If XI</h3>
           <p class="hook">A cricket simulator, live at whatifxi.com.</p>
           <p>Draft an all-time XI, outbid friends in a live auction, then watch every ball play out. On 72 IPL matches it had never seen, its average first-innings total came within <strong>1.7%</strong> of the real one.</p>
           <ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>DuckDB</li><li>Next.js</li><li>TypeScript</li></ul>
           <p class="acts"><a class="btn btn-solid" href="https://whatifxi.com" target="_blank" rel="noopener">Open whatifxi.com ↗</a><a class="btn" href="https://github.com/sha728/whatifxi" target="_blank" rel="noopener">Source ↗</a></p>
         </div>
-        <div class="panel-demo">
+        <div class="console">
           <p class="demo-title">Win the last over</p>
           <div class="game" id="game" role="group" aria-label="Last over chase, a small game">
           <div class="board">
@@ -130,15 +132,16 @@
       </article>
 
       <!-- QueryMind -->
-      <article id="querymind" class="panel">
-        <div class="panel-text">
+      <article id="querymind" class="scene">
+        <div class="spot" data-shape="database"></div>
+        <div class="scene-text">
           <h3>QueryMind</h3>
           <p class="hook">Ask a database in plain English, get safe SQL back.</p>
           <p>It gets <strong>81.1%</strong> of all 1,034 questions right on the Spider 1.0 dev set, zero-shot, using the official scorer. Its safety tests block 152 of 152 unsafe statements.</p>
           <ul class="chips"><li>Python</li><li>sqlglot</li><li>ASP.NET Core</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
           <p class="acts"><a class="btn" href="https://github.com/sha728/querymind" target="_blank" rel="noopener">Source ↗</a></p>
         </div>
-        <div class="panel-demo">
+        <div class="console">
           <p class="demo-title">Try to wreck my database</p>
           <div class="sql" id="sql">
             <div class="sql-picks" role="group" aria-label="Queries to try">
@@ -172,15 +175,16 @@
       </article>
 
       <!-- PackVote -->
-      <article id="packvote" class="panel">
-        <div class="panel-text">
+      <article id="packvote" class="scene">
+        <div class="spot" data-shape="friends"></div>
+        <div class="scene-text">
           <h3>PackVote</h3>
           <p class="hook">Group trips without anyone getting outvoted.</p>
           <p>The best group score can still leave someone miserable. PackVote counts the least happy person too. I co-authored an IEEE-format paper on the ranking.</p>
           <ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>Gemini API</li></ul>
           <p class="acts"><a class="btn" href="https://github.com/sha728/PackVoted" target="_blank" rel="noopener">Source ↗</a></p>
         </div>
-        <div class="panel-demo">
+        <div class="console">
           <p class="demo-title">Pick how four friends decide</p>
           <div class="trip" id="trip">
           <div class="trip-pick" role="group" aria-label="How to choose">
@@ -210,7 +214,7 @@
 
     <!-- About -->
     <section id="about" class="wrap about">
-      <img src="assets/images/portrait.jpg" alt="Shaik Shahid Hussain" width="480" height="552" loading="lazy">
+      <div class="spot face" data-shape="orbit"><img src="assets/images/portrait.jpg" alt="Shaik Shahid Hussain" width="480" height="552" loading="lazy"></div>
       <div>
         <h2 class="title">I like messy data and answers you can check.</h2>
         <p>I'm an engineering intern at eTrilliumtech in Bengaluru, where I built a gym management system with 55 tests in about two weeks. I finished my B.Tech in computer science at LPU in 2026, and I'm looking for a full-time role in Bengaluru, Hyderabad, Chennai or Mumbai.</p>
@@ -256,6 +260,7 @@
     <section id="contact" class="wrap">
       <div class="contact">
         <div>
+          <div class="spot" data-shape="hi"></div>
           <h2 class="title">Hiring? Let's talk.</h2>
           <p>Email is the fastest way to reach me.</p>
           <ul class="links">

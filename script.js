@@ -1,4 +1,4 @@
-// Theme toggle, contact form (sent through Formspree), footer year, the backdrop, the hero sculpture, then the three demos.
+// Theme toggle, contact form (sent through Formspree), footer year, the backdrop, the pointer, the hero sculpture, then the three demos.
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
@@ -112,14 +112,86 @@
   readColours(); wake();
 })();
 
-// Hero: one cloud of points that takes the shape of each project.
+// Pointer: a ring that trails the arrow and opens up over anything clickable, shedding dots as it moves.
+(() => {
+  const canvas = document.getElementById('pointer');
+  const ctx = canvas && canvas.getContext('2d');
+  if (!ctx || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const LINKS = 'a, button, summary, label, [role="button"]', FIELDS = 'input, textarea';
+  const ring = { x: 0, y: 0, r: 13, fade: 0 };
+  let dots = [], colours = [], mouse = null, over = '', travelled = 0, last = 0, frame = 0;
+  const readColours = () => {
+    const css = getComputedStyle(document.documentElement);
+    colours = [css.getPropertyValue('--blue').trim(), css.getPropertyValue('--amber').trim()];
+  };
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const shed = (x, y, speed) => {
+    const a = Math.random() * Math.PI * 2, v = speed * (0.4 + Math.random() * 0.6);
+    dots.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, size: 2 + Math.random() * 2, hot: Math.random() < 0.25 ? 1 : 0 });
+    if (dots.length > 90) dots.shift();
+  };
+  const draw = (now) => {
+    const step = Math.min((now - (last || now)) / 16.7, 4);
+    last = now;
+    const ease = (rate) => 1 - (1 - rate) ** step;
+    const radius = over === 'link' ? 24 : 13, shown = mouse && over !== 'field' ? 1 : 0;
+    if (mouse) { ring.x += (mouse.x - ring.x) * ease(0.22); ring.y += (mouse.y - ring.y) * ease(0.22); }
+    ring.r += (radius - ring.r) * ease(0.2);
+    ring.fade += (shown - ring.fade) * ease(0.16);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    dots = dots.filter((d) => (d.life -= 0.026 * step) > 0);
+    dots.forEach((d) => {
+      d.x += d.vx * step; d.y += d.vy * step;
+      ctx.globalAlpha = d.life * 0.8;
+      ctx.fillStyle = colours[d.hot];
+      ctx.fillRect(d.x - d.size / 2, d.y - d.size / 2, d.size, d.size);
+    });
+    ctx.strokeStyle = colours[over === 'link' ? 1 : 0];
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = ring.fade * 0.75;
+    ctx.beginPath(); ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2); ctx.stroke();
+    // Stop drawing once everything has settled, so an idle pointer costs nothing.
+    const moving = dots.length || Math.abs(ring.r - radius) > 0.1 || Math.abs(ring.fade - shown) > 0.01
+      || (mouse && Math.hypot(mouse.x - ring.x, mouse.y - ring.y) > 0.2);
+    frame = moving ? requestAnimationFrame(draw) : 0;
+  };
+  const wake = () => { if (!frame) { last = 0; frame = requestAnimationFrame(draw); } };
+  const look = (el) => { over = !el || !el.closest ? '' : el.closest(FIELDS) ? 'field' : el.closest(LINKS) ? 'link' : ''; };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    if (!mouse) { ring.x = e.clientX; ring.y = e.clientY; mouse = { x: e.clientX, y: e.clientY }; }
+    travelled += Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y);
+    mouse = { x: e.clientX, y: e.clientY };
+    look(e.target);
+    if (travelled > 16) { travelled = 0; if (over !== 'field') shed(mouse.x, mouse.y, 0.5); }
+    wake();
+  }, { passive: true });
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || over === 'field') return;
+    for (let i = 0; i < 14; i += 1) shed(e.clientX, e.clientY, 2.6);
+    wake();
+  }, { passive: true });
+  // Scrolling moves the page under a still pointer.
+  addEventListener('scroll', () => { if (mouse) { look(document.elementFromPoint(mouse.x, mouse.y)); wake(); } }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse = null; wake(); });
+  addEventListener('resize', () => { size(); wake(); });
+  document.addEventListener('themechange', () => { readColours(); wake(); });
+  size(); readColours();
+})();
+
+// The sculpture: one cloud of points that flies to whichever spot is on screen and takes its shape.
+// Demos talk to it with a 'sculpture' event, so what you do in them happens to it.
 (() => {
   const canvas = document.getElementById('stage');
   const ctx = canvas && canvas.getContext('2d');
   if (!ctx) return;
   const tabs = [...document.getElementById('stage-tabs').children];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const COUNT = innerWidth < 700 ? 900 : 1700;
+  const COUNT = innerWidth < 700 ? 1000 : 1900;
   const TAU = Math.PI * 2;
 
   // Each shape maps a point index to [x, y, z, highlighted].
@@ -144,22 +216,57 @@
     return at(k * 0.381966, Math.sqrt((f - 0.86) / 0.14) * 0.7, top, 0);
   };
   const CORNERS = [[-0.8, -0.42, 0.35], [0.82, -0.45, 0.15], [-0.62, 0.55, -0.4], [0.7, 0.5, -0.25]];
-  const group = (i) => {
+  // With moods (0 to 100), each friend is drawn as big as they are happy. Unhappy ones turn amber.
+  const group = (i, moods) => {
     const part = i % 10, k = Math.floor(i / 10), n = COUNT / 10;
-    if (part < 2) return [...onSphere(k * 2 + part, n * 2, 0.32), 1];
-    const c = CORNERS[(part - 2) % 4];
-    if (part < 6) { const p = onSphere(k, n, 0.2); return [c[0] + p[0], c[1] + p[1], c[2] + p[2], 0]; }
+    if (part < 2) return [...onSphere(k * 2 + part, n * 2, 0.32), moods ? 0 : 1];
+    const who = (part - 2) % 4, c = CORNERS[who], mood = moods ? moods[who] : 0;
+    if (part < 6) { const p = onSphere(k, n, moods ? 0.06 + mood * 0.0032 : 0.2); return [c[0] + p[0], c[1] + p[1], c[2] + p[2], moods && mood < 40 ? 1 : 0]; }
     const t = 0.24 + 0.6 * (k / n);
     return [c[0] * t, c[1] * t, c[2] * t, 0];
   };
-  const SHAPES = [ball, database, group].map((f) => Array.from({ length: COUNT }, (_, i) => f(i)));
+  const orbit = (i) => {
+    // Three thin rings around the portrait.
+    const band = i % 3, a = i * 2.399963, r = 1.02 + band * 0.13 + Math.random() * 0.05;
+    return [Math.cos(a) * r, (Math.random() - 0.5) * 0.04, Math.sin(a) * r, band === 1 ? 1 : 0];
+  };
+  const word = (text) => {
+    // Draw the word small, then scatter points over the pixels it covers.
+    const pad = document.createElement('canvas'), W = 240, H = 130;
+    pad.width = W; pad.height = H;
+    const p = pad.getContext('2d', { willReadFrequently: true });
+    p.font = '700 118px "Bricolage Grotesque", sans-serif'; p.textAlign = 'center'; p.textBaseline = 'middle';
+    p.fillText(text, W / 2, H / 2 + 6);
+    const ink = p.getImageData(0, 0, W, H).data, spots = [];
+    for (let k = 0; k < W * H; k += 1) if (ink[k * 4 + 3] > 128) spots.push(k);
+    return (i) => {
+      const k = spots[Math.floor((i + Math.random()) / COUNT * spots.length) % spots.length] || 0;
+      return [((k % W) - W / 2 + Math.random()) / 62, (Math.floor(k / W) - H / 2 + Math.random()) / 62, (Math.random() - 0.5) * 0.22, i % 9 ? 0 : 1];
+    };
+  };
+  const build = (f) => Array.from({ length: COUNT }, (_, i) => f(i));
+  // lean tips the shape over; flat shapes sway instead of spinning so they stay readable.
+  const SHAPES = {
+    ball: { at: build(ball), lean: 0.42 },
+    database: { at: build(database), lean: 0 },
+    group: { at: build((i) => group(i)), lean: 0 },
+    friends: { at: build((i) => group(i, [45, 74, 33, 88])), lean: 0 },
+    orbit: { at: build(orbit), lean: -0.38, grow: 1.12 },
+    hi: { at: build(word('Hi.')), lean: 0, flat: true, grow: 1.25 },
+  };
+  if (document.fonts) document.fonts.load('700 118px "Bricolage Grotesque"').then(() => { SHAPES.hi.at = build(word('Hi.')); if (still) draw(); }).catch(() => {});
 
-  const points = SHAPES[0].map((p) => {
+  const spots = [...document.querySelectorAll('.spot')];
+  const HERO = ['ball', 'database', 'group'];
+  const points = SHAPES.ball.at.map((p) => {
     const spread = still ? 1 : 2.6 + Math.random() * 2;
-    return { x: p[0] * spread, y: p[1] * spread, z: p[2] * spread, hot: p[3], pull: 0.035 + Math.random() * 0.06 };
+    return { x: p[0] * spread, y: p[1] * spread, z: p[2] * spread, pull: 0.035 + Math.random() * 0.06 };
   });
 
-  let shape = 0, turn = 0.4, tiltX = 0, tiltY = 0, w = 0, h = 0, colours, frame = 0, visible = true;
+  let w = 0, h = 0, colours, frame = 0, last = 0, pick = 0, turn = 0.4, clock = 0;
+  let spot = null, cx = 0, cy = 0, scale = 0, yaw = 0.4, pitch = 0.38, lean = 0.42;
+  let shake = 0, swell = 0, flash = 0, sweep = 9;
+  const mouse = { x: -999, y: -999 };
   const readColours = () => {
     const css = getComputedStyle(document.documentElement);
     colours = [css.getPropertyValue('--blue').trim(), css.getPropertyValue('--amber').trim()];
@@ -170,62 +277,104 @@
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
+  const nearest = () => {
+    let found = null, gap = Infinity;
+    spots.forEach((el) => {
+      const box = el.getBoundingClientRect(), d = Math.abs(box.top + box.height / 2 - h * 0.48);
+      if (d < gap) { gap = d; found = { el, box }; }
+    });
+    return found;
+  };
 
   const draw = (step = 0) => {
+    const ease = (rate) => (still ? 1 : 1 - (1 - rate) ** step);
+    const { el, box } = nearest();
+    const name = el.dataset.shape === 'hero' ? HERO[pick] : el.dataset.shape, shape = SHAPES[name];
+    const goalX = box.left + box.width / 2, goalY = box.top + box.height / 2;
+    const goalScale = Math.min(box.width * 0.33, box.height * 0.4) * (shape.grow || 1);
+    if (!spot) { cx = goalX; cy = goalY; scale = goalScale; }
+    spot = el;
+    cx += (goalX - cx) * ease(0.1); cy += (goalY - cy) * ease(0.16); scale += (goalScale - scale) * ease(0.08);
+    lean += (shape.lean - lean) * ease(0.06);
+    const lookX = mouse.x < 0 ? 0 : (mouse.x / w - 0.5) * 0.6, lookY = mouse.y < 0 ? 0 : (mouse.y / h - 0.5) * 0.35;
+    const goalYaw = (shape.flat ? Math.sin(clock * 0.9) * 0.32 : turn) + lookX;
+    const swing = Math.atan2(Math.sin(goalYaw - yaw), Math.cos(goalYaw - yaw));
+    yaw += swing * ease(0.12);
+    pitch += ((shape.flat ? 0.04 : 0.38) + lookY - pitch) * ease(0.08);
+    shake *= 0.9 ** step; swell *= 0.93 ** step; flash = Math.max(0, flash - step); sweep += 0.045 * step;
+
     ctx.clearRect(0, 0, w, h);
-    const target = SHAPES[shape], scale = Math.min(w * 0.33, h * 0.4);
-    const a = turn + tiltX, b = 0.38 + tiltY;
-    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-    const lean = shape === 0 ? 0.42 : 0, cl = Math.cos(lean), sl = Math.sin(lean);
+    const reach = scale * 1.9, seen = cy > -reach && cy < h + reach;
+    const ox = cx + Math.sin(clock * 55) * shake, size0 = scale * (1 + swell);
+    const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch), cl = Math.cos(lean), sl = Math.sin(lean);
     for (let i = 0; i < COUNT; i += 1) {
-      const p = points[i], t = target[i], pull = still ? 1 : 1 - (1 - p.pull) ** step;
+      const p = points[i], t = shape.at[i], pull = ease(p.pull);
       p.x += (t[0] - p.x) * pull; p.y += (t[1] - p.y) * pull; p.z += (t[2] - p.z) * pull;
+      if (!seen) continue;
       const x0 = p.x * ca + p.z * sa, z0 = p.z * ca - p.x * sa;
       const y1 = p.y * cb - z0 * sb, z1 = z0 * cb + p.y * sb;
       const x2 = x0 * cl - y1 * sl, y2 = y1 * cl + x0 * sl;
-      const depth = 3.4 / (3.4 - z1), near = Math.max(0, Math.min(1, (z1 + 1.2) / 2.4));
-      const dot = (t[3] ? 2.3 : 1.7) * depth * (0.6 + near * 0.6);
+      const depth = 3.4 / Math.max(1, 3.4 - z1), near = Math.max(0, Math.min(1, (z1 + 1.2) / 2.4));
+      const lit = flash > 0 || Math.abs(p.y - sweep) < 0.13, dot = (t[3] || lit ? 2.3 : 1.7) * depth * (0.6 + near * 0.6);
+      let x = ox + x2 * size0 * depth, y = cy + y2 * size0 * depth;
+      // Points step aside for the pointer.
+      const dx = x - mouse.x, dy = y - mouse.y, d = dx * dx + dy * dy;
+      if (d < 6400 && d > 0.01) { const far = Math.sqrt(d), push = (80 - far) * 0.45 / far; x += dx * push; y += dy * push; }
       ctx.globalAlpha = 0.14 + near * 0.8;
-      ctx.fillStyle = colours[t[3]];
-      ctx.fillRect(w / 2 + x2 * scale * depth - dot / 2, h / 2 + y2 * scale * depth - dot / 2, dot, dot);
+      ctx.fillStyle = colours[lit ? 1 : t[3]];
+      ctx.fillRect(x - dot / 2, y - dot / 2, dot, dot);
     }
   };
-  let last = 0;
   const loop = (now) => {
     const step = Math.min((now - (last || now)) / 16.7, 15); // in 60 fps frames, so slow devices keep pace
     last = now;
-    turn += 0.0042 * step;
+    turn += 0.0042 * step; clock += step / 60;
     draw(step);
-    frame = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+    frame = document.hidden ? 0 : requestAnimationFrame(loop);
   };
   const wake = () => {
-    if (still || frame || !visible || document.hidden) return;
+    if (still || frame || document.hidden) return;
     last = 0;
     frame = requestAnimationFrame(loop);
   };
 
   const choose = (i) => {
-    shape = i;
+    pick = i;
     tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === i));
     if (still) draw();
   };
-  let cycle = still ? 0 : setInterval(() => { if (visible && !document.hidden) choose((shape + 1) % 3); }, 5200);
+  const cycle = still ? 0 : setInterval(() => { if (spot === spots[0] && !document.hidden) choose((pick + 1) % 3); }, 5200);
   tabs.forEach((tab, i) => tab.addEventListener('click', () => { clearInterval(cycle); choose(i); }));
 
-  document.querySelector('.hero').addEventListener('pointermove', (e) => {
-    tiltX = (e.clientX / innerWidth - 0.5) * 0.7;
-    tiltY = (e.clientY / innerHeight - 0.5) * 0.4;
+  const burst = (power) => points.forEach((p) => {
+    const k = 1 + Math.random() * power;
+    p.x = p.x * k + (Math.random() - 0.5) * power * 0.3; p.y = p.y * k + (Math.random() - 0.5) * power * 0.3; p.z *= k;
   });
+  const REACT = {
+    run: () => { turn += 0.9; swell = 0.06; },
+    boundary: () => { turn += 2.2; swell = 0.28; burst(0.7); },
+    out: () => { flash = 26; burst(2.6); },
+    blocked: () => { flash = 20; shake = 15; },
+    allowed: () => { sweep = -1.1; },
+  };
+  document.addEventListener('sculpture', (e) => {
+    const { act, moods } = e.detail;
+    if (moods) SHAPES.friends.at = build((i) => group(i, moods));
+    if (still) draw(); else if (REACT[act]) REACT[act]();
+  });
+
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !still) { mouse.x = e.clientX; mouse.y = e.clientY; } }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  if (still) addEventListener('scroll', () => requestAnimationFrame(() => draw()), { passive: true });
   document.addEventListener('themechange', () => { readColours(); draw(); });
   document.addEventListener('visibilitychange', wake);
   new ResizeObserver(() => { size(); draw(); }).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(canvas);
   readColours(); size(); draw(); wake();
 })();
 
-// Panels: light follows the pointer, and each section rises in once.
+// Consoles: light follows the pointer, and each section rises in once.
 (() => {
-  document.querySelectorAll('.panel').forEach((panel) => panel.addEventListener('pointermove', (e) => {
+  document.querySelectorAll('.console').forEach((panel) => panel.addEventListener('pointermove', (e) => {
     const box = panel.getBoundingClientRect();
     panel.style.setProperty('--mx', e.clientX - box.left + 'px');
     panel.style.setProperty('--my', e.clientY - box.top + 'px');
@@ -237,7 +386,7 @@
     entry.target.classList.remove('wait');
     seen.unobserve(entry.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.work > .title, .panel, .about, .contact').forEach((el) => {
+  document.querySelectorAll('.work > .title, .scene-text, .console, .scene > .more, .about > div:last-child, .form').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('wait');
     seen.observe(el);
@@ -372,6 +521,7 @@
 
     const slot = slots[BALLS - balls];
     slot.textContent = outcome === 0 ? 'W' : RUNS[outcome];
+    document.dispatchEvent(new CustomEvent('sculpture', { detail: { act: outcome === 0 ? 'out' : outcome >= 5 ? 'boundary' : 'run' } }));
     slot.className = outcome === 0 ? 'out' : outcome >= 5 ? 'rope' : 'run';
     balls -= 1;
     need -= RUNS[outcome];
@@ -406,6 +556,7 @@
     const [sql, reason] = QUERIES[button.dataset.q];
     buttons.forEach((b) => b.setAttribute('aria-pressed', b === button));
     document.getElementById('sql-code').textContent = sql;
+    document.dispatchEvent(new CustomEvent('sculpture', { detail: { act: reason ? 'blocked' : 'allowed' } }));
     verdict.className = 'verdict ' + (reason ? 'no' : 'yes');
     verdict.querySelector('b').textContent = reason ? 'Blocked' : 'Allowed';
     verdict.querySelector('span').textContent = reason || 'One read-only SELECT. It runs with a timeout and a row cap.';
@@ -425,6 +576,7 @@
   buttons.forEach((button) => button.addEventListener('click', () => {
     const pick = PICKS[button.dataset.mode];
     buttons.forEach((b) => b.setAttribute('aria-pressed', b === button));
+    document.dispatchEvent(new CustomEvent('sculpture', { detail: { moods: pick.scores } }));
     document.getElementById('trip-name').textContent = pick.name;
     document.getElementById('trip-note').textContent = pick.note;
     rows.forEach((row, i) => {
